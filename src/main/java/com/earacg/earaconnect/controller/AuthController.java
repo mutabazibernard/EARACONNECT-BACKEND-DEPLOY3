@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.HashMap;
 import java.util.Map;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -69,6 +71,18 @@ public class AuthController {
             // fall through to error response
         }
         return ResponseEntity.badRequest().body(Map.of("error", "Invalid credentials"));
+    }
+    
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout(HttpServletRequest request, HttpServletResponse response) {
+        try {
+            HttpSession session = request.getSession(false);
+            if (session != null) {
+                session.invalidate();
+            }
+        } catch (Exception ignored) {}
+        SecurityContextHolder.clearContext();
+        return ResponseEntity.ok(Map.of("success", true));
     }
     
     @GetMapping("/profile")

@@ -34,14 +34,15 @@ public class SecurityConfig {
             .cors(cors -> {})
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers(
-                    "/api/auth/**",
-                    "/files/**",
-                    "/v3/api-docs/**",
-                    "/swagger-ui/**",
-                    "/swagger-ui.html"
-                ).permitAll()
-                .anyRequest().authenticated()
+                // .requestMatchers(
+                //     "/api/auth/**",
+                //     "/files/**",
+                //     "/v3/api-docs/**",
+                //     "/swagger-ui/**",
+                //     "/swagger-ui.html"
+                // ).permitAll()
+                .anyRequest().permitAll()
+
             )
             .authenticationProvider(daoAuthenticationProvider());
 
